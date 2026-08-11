@@ -735,7 +735,8 @@
 
         if (target === 'jobs') { setView('jobs'); return; }
         if (target === 'agent-register') { setView('agent-register'); return; }
-        if (target === 'agent-dashboard') { setView('agent-dashboard'); return; }
+        if (target === 'agent-dashboard' || target === 'agent-login') { setView('agent-dashboard'); return; }
+        if (target === 'visa-application') { setView('visa-application'); return; }
 
         if (appState.currentView !== 'home') setView('home', true);
         setTimeout(() => {
@@ -833,6 +834,9 @@
     const step3Next = $('#step3-next');
     if (step3Next) step3Next.addEventListener('click', submitApplication);
 
+    const visaForm = $('#visa-application-form');
+    if (visaForm) visaForm.addEventListener('submit', submitVisaApplication);
+
     const contactForm = $('#contact-form');
     if (contactForm) {
       contactForm.addEventListener('submit', e => {
@@ -858,6 +862,47 @@
         success.style.display = 'block';
         leadForm.reset();
         setTimeout(() => { btn.textContent = original; btn.disabled = false; success.style.display = 'none'; }, 4000);
+      });
+    }
+
+    const quickApplyForm = $('#quick-apply-form');
+    if (quickApplyForm) {
+      quickApplyForm.addEventListener('submit', async e => {
+        e.preventDefault();
+        const fd = new FormData(quickApplyForm);
+        const feedback = $('#quick-apply-feedback');
+        if (feedback) { feedback.textContent = ''; feedback.style.color = ''; }
+        try {
+          const payload = {
+            name: fd.get('name'),
+            email: fd.get('email'),
+            countryInterest: fd.get('countryInterest'),
+            message: fd.get('message')
+          };
+          const res = await fetch('/api/quick-applications', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            if (feedback) {
+              feedback.textContent = data.error || 'Unable to submit application right now.';
+              feedback.style.color = 'var(--red)';
+            }
+            return;
+          }
+          if (feedback) {
+            feedback.textContent = 'Application sent successfully. Our team will contact you soon.';
+            feedback.style.color = 'var(--text)';
+          }
+          quickApplyForm.reset();
+        } catch (err) {
+          if (feedback) {
+            feedback.textContent = 'Network error. Please try again later.';
+            feedback.style.color = 'var(--red)';
+          }
+        }
       });
     }
   }
@@ -983,9 +1028,15 @@
     if (!job) return;
     const modal = $('#apply-modal');
     const title = $('#apply-job-title');
-    if (title) title.textContent = `${job.flag || '💼'} ${job.title} — ${job.country}`;
     const form = $('#apply-form');
-    if (form) form.reset();
+    if (title) {
+      title.textContent = `${job.flag || '💼'} ${job.title} — ${job.country}`;
+      title.dataset.job = jobId;
+    }
+    if (form) {
+      form.reset();
+      form.dataset.job = jobId;
+    }
     const success = $('#apply-success');
     if (success) success.style.display = 'none';
     if (modal) modal.style.display = 'grid';
@@ -998,17 +1049,21 @@
 
   async function submitApply(jobId, data) {
     let ok = false;
+    if (!jobId) {
+      console.warn('Missing job id for quick apply');
+    }
     try {
-      const res = await fetch(`${JOB_API}/${jobId}/apply`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data)
-      });
-      ok = res.ok;
+      if (jobId) {
+        const res = await fetch(`${JOB_API}/${jobId}/apply`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        ok = res.ok;
+      }
     } catch (e) {
       ok = false;
     }
-    // Fallback: always show success in demo mode (simulate submission)
     const form = $('#apply-form');
     if (form) form.style.display = 'none';
     const success = $('#apply-success');
@@ -1044,17 +1099,14 @@
       applyForm.addEventListener('submit', e => {
         e.preventDefault();
         const fd = new FormData(applyForm);
-        const jobId = ($('#apply-job-title')?.getAttribute('data-job')) || applyForm.getAttribute('data-job') || '';
+        const jobId = applyForm.dataset.job || ($('#apply-job-title')?.getAttribute('data-job')) || '';
         const data = {
           name: fd.get('name'),
           email: fd.get('email'),
           phone: fd.get('phone') || '',
           message: fd.get('message') || ''
         };
-        // Determine job id from modal context
-        const shownTitle = $('#apply-job-title')?.textContent || '';
-        const job = getJobsSource().find(j => shownTitle.includes(j.title));
-        submitApply(job ? job.id : jobId, data);
+        submitApply(jobId, data);
       });
     }
   }
@@ -1081,8 +1133,6 @@
     if (!form) return;
     event.preventDefault();
     const fd = new FormData(form);
-    const specializations = $$('#specialization-checkboxes input[name="specializations"]:checked')
-      .map(cb => cb.value);
     const payload = {
       agencyName: fd.get('agencyName'),
       registrationNumber: fd.get('registrationNumber'),
@@ -1090,8 +1140,8 @@
       contactPersonEmail: fd.get('contactPersonEmail'),
       phone: fd.get('phone'),
       countryOperation: fd.get('countryOperation'),
-      specializations,
-      monthlyCandidates: fd.get('monthlyCandidates'),
+      specializations: (fd.get('specializations') || '').split(',').map(s => s.trim()).filter(Boolean),
+      monthlyCandidates: Number(fd.get('monthlyCandidates') || 0),
       password: fd.get('password')
     };
     const errEl = $('#agent-form-error');
@@ -1230,6 +1280,95 @@
     }
   }
 
+  async function submitVisaApplication(event) {
+    const form = $('#visa-application-form');
+    if (!form) return;
+    event.preventDefault();
+    const fd = new FormData(form);
+    const payload = {
+      fullName: fd.get('fullName'),
+      email: fd.get('email'),
+      phone: fd.get('phone'),
+      nationality: fd.get('nationality'),
+      passportNumber: fd.get('passportNumber'),
+      destinationCountry: fd.get('destinationCountry'),
+      visaType: fd.get('visaType'),
+      preferredDate: fd.get('preferredDate') || '',
+      message: fd.get('message') || ''
+    };
+    const error = $('#visa-form-error');
+    if (error) error.style.display = 'none';
+    try {
+      const res = await fetch('/api/visa-applications', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        if (error) {
+          error.textContent = data.error || 'Failed to submit visa application. Please try again.';
+          error.style.display = 'block';
+        }
+        return;
+      }
+      form.reset();
+      const success = $('#visa-form-success');
+      if (success) success.style.display = 'block';
+      setTimeout(() => {
+        if (success) success.style.display = 'none';
+      }, 7000);
+    } catch (e) {
+      if (error) {
+        error.textContent = 'Network error. Please try again.';
+        error.style.display = 'block';
+      }
+    }
+  }
+
+  async function submitQuickApplication(event) {
+    const form = $('#quick-apply-form');
+    if (!form) return;
+    event.preventDefault();
+    const fd = new FormData(form);
+    const payload = {
+      name: fd.get('name'),
+      email: fd.get('email'),
+      countryInterest: fd.get('countryInterest'),
+      message: fd.get('message') || ''
+    };
+    const feedback = $('#quick-apply-feedback');
+    if (feedback) {
+      feedback.className = 'form-feedback';
+      feedback.textContent = '';
+    }
+    try {
+      const res = await fetch('/api/quick-applications', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        if (feedback) {
+          feedback.className = 'form-feedback error';
+          feedback.textContent = data.error || 'Failed to submit application. Please try again.';
+        }
+        return;
+      }
+      form.reset();
+      if (feedback) {
+        feedback.className = 'form-feedback success';
+        feedback.textContent = data.message || 'Application received successfully.';
+      }
+    } catch (e) {
+      if (feedback) {
+        feedback.className = 'form-feedback error';
+        feedback.textContent = 'Network error. Please try again.';
+      }
+    }
+  }
+
   async function submitCandidate(event) {
     const form = $('#candidate-form');
     if (!form) return;
@@ -1277,6 +1416,12 @@
 
     const loginForm = $('#agent-login-form');
     if (loginForm) loginForm.addEventListener('submit', loginAgent);
+
+    const quickForm = $('#quick-apply-form');
+    if (quickForm) quickForm.addEventListener('submit', submitQuickApplication);
+
+    const visaForm = $('#visa-application-form');
+    if (visaForm) visaForm.addEventListener('submit', submitVisaApplication);
 
     const logoutBtn = $('#agent-logout');
     if (logoutBtn) logoutBtn.addEventListener('click', logoutAgent);

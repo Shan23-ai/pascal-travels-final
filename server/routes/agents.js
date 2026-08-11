@@ -18,24 +18,21 @@
 
 const express = require('express');
 const crypto = require('crypto');
+const bcrypt = require('bcrypt');
+const jwt = require('jsonwebtoken');
 const router = express.Router();
 const { getStore } = require('../store');
+const JWT_SECRET = process.env.JWT_SECRET || 'pascal-travels-secret-key-change-me';
 
 /* ==============================================
- * Helper: hash password (demo-grade, salt included)
- * In production, use bcrypt/argon2.
+ * Helper: hash password using bcrypt
  * ============================================== */
-function hashPassword(password) {
-  const salt = crypto.randomBytes(16).toString('hex');
-  const hash = crypto.pbkdf2Sync(String(password), salt, 1000, 64, 'sha512').toString('hex');
-  return `${salt}:${hash}`;
+async function hashPassword(password) {
+  return await bcrypt.hash(String(password), 10);
 }
 
-function verifyPassword(password, stored) {
-  const [salt, hash] = String(stored || '').split(':');
-  if (!salt || !hash) return false;
-  const candidate = crypto.pbkdf2Sync(String(password), salt, 1000, 64, 'sha512').toString('hex');
-  return crypto.timingSafeEqual(Buffer.from(candidate, 'hex'), Buffer.from(hash, 'hex'));
+async function verifyPassword(password, storedHash) {
+  return await bcrypt.compare(String(password), String(storedHash || ''));
 }
 
 /* ==============================================
@@ -68,6 +65,7 @@ router.post('/register', async (req, res, next) => {
       return res.status(409).json({ error: 'An agent with this email is already registered' });
     }
 
+    const passwordHash = await hashPassword(password);
     const agent = await store.createAgent({
       agencyName,
       registrationNumber,
@@ -77,7 +75,7 @@ router.post('/register', async (req, res, next) => {
       countryOperation,
       specializations: Array.isArray(specializations) ? specializations : [],
       monthlyCandidates: Number(monthlyCandidates) || 0,
-      passwordHash: hashPassword(password)
+      passwordHash
     });
 
     res.status(201).json({
@@ -103,7 +101,7 @@ router.post('/login', async (req, res, next) => {
     if (!agent) {
       return res.status(401).json({ error: 'Invalid credentials' });
     }
-    if (!verifyPassword(password, agent.passwordHash)) {
+    if (!(await verifyPassword(password, agent.passwordHash))) {
       return res.status(401).json({ error: 'Invalid credentials' });
     }
     if (agent.status === 'PENDING') {
@@ -112,7 +110,8 @@ router.post('/login', async (req, res, next) => {
     if (agent.status === 'REJECTED') {
       return res.status(403).json({ error: 'Your application was not approved. Contact us for more information.' });
     }
-    res.json({ message: 'Login successful', agent: publicAgent(agent) });
+    const token = jwt.sign({ sub: agent.id, email: agent.contactPersonEmail }, JWT_SECRET, { expiresIn: '8h' });
+    res.json({ message: 'Login successful', token, agent: publicAgent(agent) });
   } catch (err) {
     next(err);
   }

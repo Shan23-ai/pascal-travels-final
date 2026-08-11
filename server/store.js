@@ -25,17 +25,8 @@ constructor() {
     this.agents = [];
     this.candidates = [];
     this.commissions = [];
-  }
-
-  /* ---- jobs ---- */
-  async createJob(data) {
-    const job = {
-      id: uuidv4(),
-      title: data.title,
-      country: data.country,
-      flag: data.flag || '',
-      city: data.city || '',
-      type: data.type || '',
+    this.quickApplications = [];
+    this.visaApplications = [];
       salary: data.salary || '',
       description: data.description,
       requirements: data.requirements || [],
@@ -82,6 +73,7 @@ constructor() {
       specializations: data.specializations || [],
       monthlyCandidates: data.monthlyCandidates || 0,
       passwordHash: data.passwordHash,
+      approved: false,
       status: 'PENDING',
       approvedAt: null,
       createdAt: new Date().toISOString(),
@@ -106,8 +98,61 @@ constructor() {
   async updateAgent(id, patch) {
     const agent = this.agents.find(a => a.id === id);
     if (!agent) return null;
+    if (patch.status === 'APPROVED') {
+      patch.approved = true;
+      patch.status = 'APPROVED';
+    }
+    if (patch.status === 'REJECTED') {
+      patch.approved = false;
+    }
     Object.assign(agent, patch, { updatedAt: new Date().toISOString() });
     return agent;
+  }
+
+  async createQuickApplication(data) {
+    const record = {
+      id: uuidv4(),
+      fullName: data.fullName || '',
+      email: data.email || '',
+      phone: data.phone || '',
+      countryResidence: data.countryResidence || '',
+      jobId: data.jobId || '',
+      cvFilename: data.cvFilename || '',
+      certificates: data.certificates || [],
+      passport: data.passport || { hasPassport: false },
+      visa: data.visa || { needsVisa: false },
+      createdAt: new Date().toISOString(),
+      status: 'RECEIVED'
+    };
+    this.quickApplications.push(record);
+    return record;
+  }
+
+  async listQuickApplications() {
+    return this.quickApplications;
+  }
+
+  async createVisaApplication(data) {
+    const record = {
+      id: uuidv4(),
+      fullName: data.fullName,
+      email: data.email,
+      phone: data.phone,
+      nationality: data.nationality,
+      passportNumber: data.passportNumber || '',
+      destinationCountry: data.destinationCountry,
+      visaType: data.visaType,
+      preferredDate: data.preferredDate || '',
+      message: data.message || '',
+      status: 'RECEIVED',
+      createdAt: new Date().toISOString()
+    };
+    this.visaApplications.push(record);
+    return record;
+  }
+
+  async listVisaApplications() {
+    return this.visaApplications;
   }
 
   /* ---- candidates ---- */
@@ -815,6 +860,30 @@ class PostgresStore {
   }
 
   /* ---- commissions (postgres) ---- */
+  async createVisaApplication(data) {
+    const rows = await this._query(`
+      INSERT INTO visa_applications (full_name, email, phone, nationality, passport_number,
+                                     destination_country, visa_type, preferred_date, message, status)
+      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,'RECEIVED')
+      RETURNING id, full_name AS "fullName", email, phone, nationality, passport_number AS "passportNumber",
+                destination_country AS "destinationCountry", visa_type AS "visaType",
+                preferred_date AS "preferredDate", message, status, created_at AS "createdAt",
+                updated_at AS "updatedAt"
+    `, [data.fullName, data.email, data.phone, data.nationality, data.passportNumber,
+        data.destinationCountry, data.visaType, data.preferredDate || '', data.message || '']);
+    return rows[0];
+  }
+
+  async listVisaApplications() {
+    return this._query(`
+      SELECT id, full_name AS "fullName", email, phone, nationality,
+             passport_number AS "passportNumber", destination_country AS "destinationCountry",
+             visa_type AS "visaType", preferred_date AS "preferredDate", message, status,
+             created_at AS "createdAt", updated_at AS "updatedAt"
+      FROM visa_applications ORDER BY created_at DESC`
+    );
+  }
+
   async createCommission(data) {
     const rows = await this._query(`
       INSERT INTO agent_commissions (agent_id, candidate_id, amount, currency, status)

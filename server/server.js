@@ -58,6 +58,8 @@ app.use('/api/payments', require('./routes/payments'));
 /* ---- Jobs & Agents API routes ---- */
 app.use('/api/jobs', require('./routes/jobs'));
 app.use('/api/agents', require('./routes/agents'));
+app.use('/api/visa-applications', require('./routes/visa'));
+app.use('/api/quick-applications', require('./routes/applications'));
 
 /* ---- Static frontend (if files exist) ---- */
 // The frontend (index.html, app.js, style.css) lives in the parent of /server.
