@@ -1,0 +1,95 @@
+<\!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact | Pascal Travels & Tours</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600;700;800&family=Orbitron:wght@500;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body class="inner-page">
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="/" class="brand"><img class="brand-logo" src="/public/assets/pascal-logo.jpeg" alt="Pascal logo" /><span class="brand-text">Pascal <span>Travels &amp; Tours</span></span></a>
+        <nav id="nav-links" class="site-nav">
+          <a href="/">Home</a>
+          <a href="/travel-packages">Travel Packages</a>
+          <a href="/jobs">Jobs Packages</a>
+          <a href="/track-application">Track Application</a>
+          <a href="/visa-application">Visa Application</a>
+          <div class="nav-dropdown"><button class="nav-dropdown-toggle" type="button">Agent</button><div class="nav-dropdown-menu"><a href="/agent-register">Register</a><a href="/agent-login">Login</a></div></div>
+          <a class="active" href="/contact">Contact</a>
+          <a href="/our-services">Our Services</a>
+        </nav>
+        <div class="nav-actions"><a class="btn btn-outline" href="/jobs">Explore Jobs</a><a class="btn btn-gold" href="mailto:Pascaltravelsdoc@gmail.com?subject=Consultation">Contact Us</a></div>
+        <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-banner page-banner-contact">
+        <div class="container page-banner-inner compact-width">
+          <span class="eyebrow">Connect with us</span>
+          <h1>Talk to our premium travel and recruitment team.</h1>
+          <p>We help clients plan work permits, destination visits, visa routes, and agent partnerships smoothly.</p>
+        </div>
+      </section>
+
+      <section class="section section-light">
+        <div class="container contact-layout">
+          <div class="info-panel glass-panel">
+            <div class="ceo-mini"><img src="/public/assets/ceo.jpg" alt="CEO portrait" /></div>
+            <h3>Pascal Travels &amp; Tours</h3>
+            <p>We focus on transparent, premium, and results-driven support for workers, travelers, visa applicants, and agents.</p>
+            <ul class="mini-list">
+              <li>Popular countries: Canada, UAE, UK, Australia, Germany, Qatar</li>
+              <li>Travel experiences: East Africa safaris, beaches, and city break tours</li>
+              <li>Support: jobs, visas, PR pathways, and agent network</li>
+            </ul>
+          </div>
+          <div class="glass-form-wrap">
+            <form class="glass-form" id="contact-form">
+              <div class="field-grid two-col">
+                <div class="field-group"><label for="callback-name">Full name</label><input id="callback-name" name="name" type="text" required /></div>
+                <div class="field-group"><label for="callback-email">Email</label><input id="callback-email" name="email" type="email" required /></div>
+              </div>
+              <div class="field-group"><label for="callback-message">How can we help?</label><textarea id="callback-message" name="message" rows="4" required></textarea></div>
+              <button type="submit" class="btn btn-gold btn-block">Request a free callback</button>
+              <div id="contact-status" class="form-status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer section-dark"><div class="container footer-grid"><div><img class="brand-logo footer-logo" src="/public/assets/pascal-logo.jpeg" alt="Pascal logo" /><h3 class="footer-brand">Pascal Travels &amp; Tours</h3><p class="footer-copy">Travel, jobs, and visa support with premium service quality.</p></div><div><h4>Explore</h4><ul class="footer-links"><li><a href="/travel-packages">Travel packages</a></li><li><a href="/jobs">Jobs</a></li><li><a href="/our-services">Services</a></li></ul></div><div><h4>Contact</h4><ul class="footer-links"><li><a href="mailto:Pascaltravelsdoc@gmail.com">Pascaltravelsdoc@gmail.com</a></li><li><a href="/agent-register">Become an agent</a></li><li><a href="/track-application">Track status</a></li></ul></div></div><div class="container footer-bottom"><span>© 2026 Pascal Travels &amp; Tours</span><span>Buyer-first support for every journey.</span></div></footer>
+
+    <script src="/site.js"></script>
+    <script>
+      document.getElementById('contact-form').addEventListener('submit', async function (event) {
+        event.preventDefault();
+        const payload = Object.fromEntries(new FormData(event.currentTarget).entries());
+        const statusEl = document.getElementById('contact-status');
+        statusEl.textContent = 'Sending your callback request...';
+        statusEl.className = 'form-status is-loading';
+        try {
+          const res = await fetch('/api/quick-applications', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name: payload.name, email: payload.email, countryInterest: 'General enquiry', message: payload.message })
+          });
+          const data = await res.json();
+          if (\!res.ok) throw new Error(data.error || 'Could not send request');
+          statusEl.textContent = data.message || 'Callback request received.';
+          statusEl.className = 'form-status is-success';
+          event.currentTarget.reset();
+        } catch (error) {
+          statusEl.textContent = error.message || 'Unable to request callback.';
+          statusEl.className = 'form-status is-error';
+        }
+      });
+    </script>
+  </body>
+</html>

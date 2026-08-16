@@ -60,6 +60,44 @@ app.use('/api/jobs', require('./routes/jobs'));
 app.use('/api/agents', require('./routes/agents'));
 app.use('/api/visa-applications', require('./routes/visa'));
 app.use('/api/quick-applications', require('./routes/applications'));
+app.use('/api/referrals', require('./routes/referrals'));
+
+app.get('/api/track-application', async (req, res, next) => {
+  try {
+    const { id, email, query } = req.query || {};
+    const store = await require('./store').getStore();
+    const searches = [
+      ...(store.quickApplications || []),
+      ...(store.visaApplications || []),
+      ...(store.candidates || []),
+      ...(store.referralUsage || [])
+    ];
+
+    const q = String(id || email || query || '').trim().toLowerCase();
+    if (!q) {
+      return res.status(400).json({ error: 'Application ID or email is required.' });
+    }
+
+    const found = searches.find(item => {
+      const itemId = String(item.id || item.applicationId || '').toLowerCase();
+      const itemEmail = String(item.email || item.candidateEmail || item.referredUserEmail || '').toLowerCase();
+      return itemId === q || itemEmail === q;
+    });
+
+    if (!found) {
+      return res.status(404).json({ message: 'No application found for that ID or email.', found: false });
+    }
+
+    res.json({
+      found: true,
+      status: found.status || 'RECEIVED',
+      application: found,
+      message: 'Application found.'
+    });
+  } catch (err) {
+    next(err);
+  }
+});
 
 /* ---- Static frontend (if files exist) ---- */
 // The frontend (index.html, app.js, style.css) lives in the parent of /server.

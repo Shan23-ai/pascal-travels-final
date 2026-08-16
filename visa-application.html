@@ -1,109 +1,100 @@
-<!DOCTYPE html>
+<\!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Visa Application | Pascal Travels & Tours</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css" />
-</head>
-<body class="travel-page">
-  <header class="site-header">
-    <div class="container nav-inner">
-      <a href="/" class="brand">
-        <img class="brand-logo" src="/pascal logo.jpeg" alt="" />
-        <span class="brand-text">Pascal <span>Travels &amp; Tours</span></span>
-      </a>
-      <nav id="nav-links" class="site-nav">
-        <a href="/">Home</a>
-        <a href="/jobs">Jobs</a>
-        <a class="active" href="/visa-application">Visa Application</a>
-        <a href="/agent-register">Agent Register</a>
-        <a href="/agent-login">Agent Login</a>
-      </nav>
-      <div class="nav-actions">
-        <a class="btn btn-outline" href="/jobs">Explore Jobs</a>
-        <a class="btn btn-gold" href="mailto:Pascaltravelsdoc@gmail.com?subject=Consultation">Contact Us</a>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Visa Application | Pascal Travels & Tours</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600;700;800&family=Orbitron:wght@500;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body class="inner-page">
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="/" class="brand"><img class="brand-logo" src="/public/assets/pascal-logo.jpeg" alt="Pascal logo" /><span class="brand-text">Pascal <span>Travels &amp; Tours</span></span></a>
+        <nav id="nav-links" class="site-nav">
+          <a href="/">Home</a>
+          <a href="/travel-packages">Travel Packages</a>
+          <a href="/jobs">Jobs Packages</a>
+          <a href="/track-application">Track Application</a>
+          <a class="active" href="/visa-application">Visa Application</a>
+          <div class="nav-dropdown"><button class="nav-dropdown-toggle" type="button">Agent</button><div class="nav-dropdown-menu"><a href="/agent-register">Register</a><a href="/agent-login">Login</a></div></div>
+          <a href="/contact">Contact</a>
+          <a href="/our-services">Our Services</a>
+        </nav>
+        <div class="nav-actions"><a class="btn btn-outline" href="/jobs">Explore Jobs</a><a class="btn btn-gold" href="mailto:Pascaltravelsdoc@gmail.com?subject=Consultation">Contact Us</a></div>
+        <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Toggle menu"><span></span><span></span><span></span></button>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <main>
-    <section class="page-hero visa-hero">
-      <div class="container glass-panel form-layout">
-        <div>
+    <main>
+      <section class="page-banner page-banner-visa">
+        <div class="container page-banner-inner">
           <span class="eyebrow">Visa desk</span>
-          <h1>Visa Application</h1>
-          <p class="hero-copy">Share your profile and we will guide you to the nearest branch after review.</p>
+          <h1>Visa application support</h1>
+          <p>Share your profile and we will assess the best visa route for your travel, employment, or study plans.</p>
         </div>
-        <div class="application-form-card">
-          <form id="visa-form" class="form-stack">
-            <div class="form-group">
-              <label for="visa-fullName">Full name</label>
-              <input id="visa-fullName" name="fullName" required />
+      </section>
+
+      <section class="section section-light">
+        <div class="container form-shell">
+          <form id="visa-form" class="glass-form" method="post">
+            <div class="field-grid two-col">
+              <div class="field-group"><label for="fullName">Full name</label><input id="fullName" name="fullName" type="text" required /></div>
+              <div class="field-group"><label for="email">Email</label><input id="email" name="email" type="email" required /></div>
+              <div class="field-group"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" required /></div>
+              <div class="field-group"><label for="nationality">Nationality</label><input id="nationality" name="nationality" type="text" required /></div>
+              <div class="field-group"><label for="passportNumber">Passport number</label><input id="passportNumber" name="passportNumber" type="text" placeholder="If available" /></div>
+              <div class="field-group"><label for="destinationCountry">Country of interest</label><input id="destinationCountry" name="destinationCountry" type="text" required /></div>
+              <div class="field-group"><label for="visaType">Visa type</label><select id="visaType" name="visaType" required><option value="">Choose</option><option>Tourist</option><option>Employment</option><option>Study</option><option>Business</option><option>Work Permit</option></select></div>
+              <div class="field-group"><label for="preferredDate">Preferred travel date</label><input id="preferredDate" name="preferredDate" type="date" /></div>
             </div>
-            <div class="form-group grid-2">
-              <div>
-                <label for="passportNumber">Passport number (if available)</label>
-                <input id="passportNumber" name="passportNumber" />
-              </div>
-              <div>
-                <label for="visa-type">Visa type</label>
-                <select id="visa-type" name="visaType" required>
-                  <option value="">Choose</option>
-                  <option>Tourist</option>
-                  <option>Employment</option>
-                  <option>Study</option>
-                  <option>Business</option>
-                  <option>Work Permit</option>
-                </select>
-              </div>
+
+            <div class="field-group">
+              <label for="message">Additional information</label>
+              <textarea id="message" name="message" rows="4" placeholder="Tell us about the purpose of your trip or application."></textarea>
             </div>
-            <div class="form-group grid-2">
-              <div>
-                <label for="country-interest">Country of interest</label>
-                <input id="country-interest" name="destinationCountry" required />
-              </div>
-              <div>
-                <label for="passport-guide">Passport status</label>
-                <select id="passport-guide" name="passportStatus">
-                  <option>Passport available</option>
-                  <option>Need passport guidance</option>
-                </select>
-              </div>
+
+            <div class="field-group">
+              <label>Upload supporting documents</label>
+              <input type="file" name="documents" multiple />
             </div>
-            <div class="form-group">
-              <label for="visa-photo">Upload photo / passport copy / invitation letter</label>
-              <input type="file" id="visa-photo" name="supportingDocuments" multiple />
-            </div>
+
             <button class="btn btn-gold btn-block" type="submit">Submit Visa Application</button>
-            <div id="visaStatus" class="form-status"></div>
+            <div id="visa-status" class="form-status" aria-live="polite"></div>
           </form>
         </div>
-      </div>
-    </section>
-  </main>
+      </section>
+    </main>
 
-  <footer class="footer">
-    <div class="container footer-grid">
-      <div>
-        <h3>Pascal Travels &amp; Tours</h3>
-        <p>Global job, travel, visa and recruitment support.</p>
-      </div>
-      <div>
-        <h4>Explore</h4>
-        <a href="/jobs">Jobs</a>
-        <a href="/visa-application">Visa Application</a>
-        <a href="/agent-register">Agent Register</a>
-      </div>
-      <div>
-        <h4>Contact</h4>
-        <p>Pascaltravelsdoc@gmail.com</p>
-      </div>
-    </div>
-    <div class="container footer-bottom">© 2026 Pascal Travels & Tours · Developed by Shan</div>
-  </footer>
-</body>
+    <footer class="footer section-dark"><div class="container footer-grid"><div><img class="brand-logo footer-logo" src="/public/assets/pascal-logo.jpeg" alt="Pascal logo" /><h3 class="footer-brand">Pascal Travels &amp; Tours</h3><p class="footer-copy">Visa and travel support crafted around your dream destination.</p></div><div><h4>Explore</h4><ul class="footer-links"><li><a href="/travel-packages">Travel</a></li><li><a href="/jobs">Jobs</a></li><li><a href="/track-application">Track</a></li></ul></div><div><h4>Contact</h4><ul class="footer-links"><li><a href="mailto:Pascaltravelsdoc@gmail.com">Email</a></li><li><a href="/contact">Callback</a></li><li><a href="/agent-register">Agent</a></li></ul></div></div><div class="container footer-bottom"><span>© 2026 Pascal Travels &amp; Tours</span><span>Fast, secure, and transparent support.</span></div></footer>
+
+    <script src="/site.js"></script>
+    <script>
+      document.getElementById('visa-form').addEventListener('submit', async function (event) {
+        event.preventDefault();
+        const form = event.currentTarget;
+        const payload = Object.fromEntries(new FormData(form).entries());
+        const statusEl = document.getElementById('visa-status');
+        statusEl.textContent = 'Submitting your visa request...';
+        statusEl.className = 'form-status is-loading';
+        try {
+          const res = await fetch('/api/visa-applications', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+          if (\!res.ok) throw new Error(data.error || 'Request failed');
+          statusEl.textContent = data.message || 'Visa application submitted successfully.';
+          statusEl.className = 'form-status is-success';
+          form.reset();
+        } catch (error) {
+          statusEl.textContent = error.message || 'Unable to submit your application.';
+          statusEl.className = 'form-status is-error';
+        }
+      });
+    </script>
+  </body>
 </html>

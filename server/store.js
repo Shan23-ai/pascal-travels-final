@@ -14,7 +14,7 @@ const config = require('./config');
  * IN-MEMORY STORE
  * ============================================== */
 class MemoryStore {
-constructor() {
+  constructor() {
     this.bookings = [];
     this.payments = [];
     this.transactions = [];
@@ -27,8 +27,21 @@ constructor() {
     this.commissions = [];
     this.quickApplications = [];
     this.visaApplications = [];
+    this.referralCodes = [];
+    this.referralUsage = [];
+  }
+
+  /* ---- jobs ---- */
+  async createJob(data) {
+    const job = {
+      id: uuidv4(),
+      title: data.title || '',
+      country: data.country || '',
+      flag: data.flag || '',
+      city: data.city || '',
+      type: data.type || '',
       salary: data.salary || '',
-      description: data.description,
+      description: data.description || '',
       requirements: data.requirements || [],
       applicationLink: data.applicationLink || '',
       active: data.active !== undefined ? data.active : true,
@@ -121,6 +134,7 @@ constructor() {
       certificates: data.certificates || [],
       passport: data.passport || { hasPassport: false },
       visa: data.visa || { needsVisa: false },
+      referralCode: data.referralCode || '',
       createdAt: new Date().toISOString(),
       status: 'RECEIVED'
     };
@@ -144,6 +158,7 @@ constructor() {
       visaType: data.visaType,
       preferredDate: data.preferredDate || '',
       message: data.message || '',
+      referralCode: data.referralCode || '',
       status: 'RECEIVED',
       createdAt: new Date().toISOString()
     };
@@ -153,6 +168,55 @@ constructor() {
 
   async listVisaApplications() {
     return this.visaApplications;
+  }
+
+  async createReferralCode(data) {
+    const code = (data.code || '').toUpperCase();
+    const record = {
+      id: uuidv4(),
+      agentId: data.agentId,
+      code,
+      createdAt: new Date().toISOString(),
+      active: true,
+      agentName: data.agentName || ''
+    };
+    this.referralCodes.push(record);
+    return record;
+  }
+
+  async getReferralCode(code) {
+    const key = String(code || '').toUpperCase();
+    return this.referralCodes.find(item => item.code === key && item.active) || null;
+  }
+
+  async listReferralCodesByAgent(agentId) {
+    return this.referralCodes.filter(item => item.agentId === agentId);
+  }
+
+  async createReferralUsage(data) {
+    const item = {
+      id: uuidv4(),
+      codeId: data.codeId || null,
+      agentId: data.agentId || null,
+      referredUserEmail: data.referredUserEmail || '',
+      status: data.status || 'USED',
+      createdAt: new Date().toISOString(),
+      rewardStatus: data.rewardStatus || 'PENDING'
+    };
+    this.referralUsage.push(item);
+    return item;
+  }
+
+  async getReferralStatsForAgent(agentId) {
+    const codes = this.referralCodes.filter(item => item.agentId === agentId);
+    const codeIds = codes.map(item => item.id);
+    const usage = this.referralUsage.filter(item => codeIds.includes(item.codeId));
+    return {
+      totalCodes: codes.length,
+      totalReferrals: usage.length,
+      approvedReferrals: usage.filter(item => item.status === 'APPROVED').length,
+      rewardTotal: usage.filter(item => item.rewardStatus === 'PAID').length
+    };
   }
 
   /* ---- candidates ---- */

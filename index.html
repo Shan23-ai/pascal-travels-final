@@ -1,42 +1,45 @@
-<!DOCTYPE html>
+<\!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Pascal Travels & Tours helps people access overseas jobs, visa support, study pathways, travel packages, and premium destination services with trusted guidance."
-    />
+    <meta name="description" content="Pascal Travels & Tours — premium travel, overseas jobs, visas, PR pathways, and agent support." />
     <title>Pascal Travels & Tours</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600;700;800&family=Orbitron:wght@500;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
     <div class="top-bar">Verified job and visa support for clients seeking global opportunities.</div>
 
-    <header class="site-header">
+    <header class="site-header site-header-home">
       <div class="container nav-inner">
-        <a href="#" class="brand" aria-label="Pascal Travels & Tours home">
-          <img class="brand-logo" src="../pascal logo.jpeg" alt="Pascal Travels & Tours logo" />
+        <a href="/" class="brand" aria-label="Pascal Travels & Tours home">
+          <img class="brand-logo" src="/public/assets/pascal-logo.jpeg" alt="Pascal Travels & Tours logo" />
           <span class="brand-text">Pascal <span>Travels &amp; Tours</span></span>
         </a>
 
         <nav id="nav-links" class="site-nav" aria-label="Main navigation">
-          <a href="#">Home</a>
-          <a href="#services">Services</a>
-          <a href="#jobs">Jobs</a>
-          <a href="#visa">Visa Application</a>
-          <a href="#agents">Agents</a>
-          <a href="#contact">Contact</a>
+          <a href="/">Home</a>
+          <a href="/travel-packages">Travel Packages</a>
+          <a href="/jobs">Jobs Packages</a>
+          <a href="/track-application">Track Application</a>
+          <a href="/visa-application">Visa Application</a>
+          <div class="nav-dropdown">
+            <button class="nav-dropdown-toggle" type="button">Agent</button>
+            <div class="nav-dropdown-menu">
+              <a href="/agent-register">Register</a>
+              <a href="/agent-login">Login</a>
+            </div>
+          </div>
+          <a href="/contact">Contact</a>
+          <a href="/our-services">Our Services</a>
         </nav>
 
         <div class="nav-actions">
-          <a class="btn btn-outline" href="#jobs">Explore Jobs</a>
+          <a class="btn btn-outline" href="/jobs">Explore Jobs</a>
           <a class="btn btn-gold" href="mailto:Pascaltravelsdoc@gmail.com?subject=Consultation">Contact Us</a>
         </div>
 
@@ -47,477 +50,146 @@
     </header>
 
     <main>
-      <section class="hero">
-        <div class="hero-bg-layer"></div>
+      <section class="hero hero-home">
+        <div class="hero-overlay"></div>
         <div class="container hero-content">
           <div class="hero-badge">Government-approved recruitment &amp; travel support</div>
-
-          <h1>Explore the world with <span>confidence.</span></h1>
-          <p>
-            Pascal Travels &amp; Tours connects candidates to reliable overseas jobs, visa support,
-            study pathways, and premium travel experiences — all delivered with transparent guidance and full support.
-          </p>
-
+          <h1>Your Dream Job Abroad Starts Here</h1>
+          <p>Apply free – work in up to 59 countries. We guide you from your CV to your departure with trusted overseas placements, travel packages, and visa support.</p>
           <div class="hero-cta-row">
-            <a class="btn btn-gold btn-lg" href="#jobs">🚀 Apply Now — Free</a>
-            <a class="btn btn-secondary btn-lg" href="#jobs">💼 Explore Jobs</a>
-            <a class="btn btn-outline-light btn-lg" href="#agents">🤝 Become an Agent</a>
+            <a class="btn btn-gold btn-lg" href="/jobs">Apply Now for Free</a>
+            <a class="btn btn-secondary btn-lg" href="/travel-packages">Explore Destinations</a>
           </div>
-
           <div class="hero-stats">
-            <div>
-              <strong>59+</strong>
-              <span>Countries</span>
-            </div>
-            <div>
-              <strong>2 wks</strong>
-              <span>Passport support</span>
-            </div>
-            <div>
-              <strong>100%</strong>
-              <span>Free application</span>
-            </div>
-            <div>
-              <strong>Gov</strong>
-              <span>Verified partners</span>
-            </div>
+            <div><strong>59+</strong><span>Countries</span></div>
+            <div><strong>2 wks</strong><span>Passport support</span></div>
+            <div><strong>100%</strong><span>Free application</span></div>
+            <div><strong>Gov</strong><span>Verified partners</span></div>
           </div>
-        </div>
-      </section>
-
-      <section class="section section-light" id="services">
-        <div class="container">
-          <div class="section-heading">
-            <span class="eyebrow">Our services</span>
-            <h2>Everything you need, <span>one agency.</span></h2>
-          </div>
-
-          <div class="services-grid">
-            <article class="service-card service-card-blue">
-              <div class="service-illustration">✈️</div>
-              <h3>Jobs Abroad</h3>
-              <p>Verified placements for skilled, semi-skilled, and professional roles across leading global employers.</p>
-              <a class="btn btn-gold btn-sm" href="#jobs">Explore Jobs</a>
-            </article>
-
-            <article class="service-card service-card-gold">
-              <div class="service-illustration">🛂</div>
-              <h3>Visa Assistance</h3>
-              <p>Support with work, study, tourism, and residence visa planning, documentation, and application follow-up.</p>
-              <a class="btn btn-gold btn-sm" href="#visa">Apply for Visa</a>
-            </article>
-
-            <article class="service-card service-card-sky">
-              <div class="service-illustration">🎓</div>
-              <h3>Study Pathways</h3>
-              <p>Guidance for admissions, academic documents, and destination preparation for students heading overseas.</p>
-              <a class="btn btn-gold btn-sm" href="#visa">Get Started</a>
-            </article>
-
-            <article class="service-card service-card-red">
-              <div class="service-illustration">🍁</div>
-              <h3>Canada PR</h3>
-              <p>Profile assessment, application guidance, and strategic support to help you build an immigration pathway.</p>
-              <a class="btn btn-gold btn-sm" href="#jobs">View Packages</a>
-            </article>
-
-            <article class="service-card service-card-dark">
-              <div class="service-illustration">🌍</div>
-              <h3>Local Travel</h3>
-              <p>Premium East Africa experiences, safaris, beaches, tours, and family travel planning.</p>
-              <a class="btn btn-gold btn-sm" href="#jobs">Explore Travel</a>
-            </article>
-
-            <article class="service-card service-card-glass">
-              <div class="service-illustration">🤝</div>
-              <h3>Agent Partnership</h3>
-              <p>Join our partner network, submit candidates, track submissions, and grow through a performance-driven model.</p>
-              <a class="btn btn-gold btn-sm" href="#agents">Sign Up as Agent</a>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section section-blue" id="featured">
-        <div class="container">
-          <div class="section-heading">
-            <span class="eyebrow">Hot packages</span>
-            <h2>Premium destinations and <span>job pathways</span></h2>
-          </div>
-
-          <div class="package-slider">
-            <article class="package-card package-card-canada">
-              <div class="package-overlay"></div>
-              <div class="package-content">
-                <span class="badge">Canada</span>
-                <h3>Canada Package</h3>
-                <p>Work, study, and migration support with a complete document and visa pathway.</p>
-                <div class="package-price-row">
-                  <span class="old-price">KSh 500,000</span>
-                  <span class="new-price">KSh 420,000</span>
-                </div>
-                <a href="#visa" class="btn btn-gold btn-sm">View Details</a>
-              </div>
-            </article>
-
-            <article class="package-card package-card-dubai">
-              <div class="package-overlay"></div>
-              <div class="package-content">
-                <span class="badge">Dubai</span>
-                <h3>Dubai Employment Visa</h3>
-                <p>Fast-track job placement support with legal documentation and placement guidance.</p>
-                <div class="package-price-row">
-                  <span class="old-price">KSh 250,000</span>
-                  <span class="new-price">KSh 220,000</span>
-                </div>
-                <a href="#visa" class="btn btn-gold btn-sm">View Details</a>
-              </div>
-            </article>
-
-            <article class="package-card package-card-qatar">
-              <div class="package-overlay"></div>
-              <div class="package-content">
-                <span class="badge">Qatar</span>
-                <h3>Qatar Job Package</h3>
-                <p>Structured work placement support with employer coordination and pre-departure guidance.</p>
-                <div class="package-price-row">
-                  <span class="old-price">KSh 270,000</span>
-                  <span class="new-price">KSh 235,000</span>
-                </div>
-                <a href="#visa" class="btn btn-gold btn-sm">View Details</a>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section section-light jobs-section" id="jobs">
-        <div class="container">
-          <div class="section-heading">
-            <span class="eyebrow">Jobs board</span>
-            <h2>Explore verified job opportunities abroad.</h2>
-            <p class="sec-sub">Click any job and apply directly through our integrated application experience.</p>
-          </div>
-
-          <div class="jobs-filters">
-            <input id="jobs-search" type="search" placeholder="Search jobs by title, country, or city" />
-            <select id="jobs-country-filter">
-              <option value="">All Countries</option>
-            </select>
-          </div>
-
-          <div id="jobs-grid" class="jobs-grid"></div>
-          <div id="jobs-empty" class="jobs-empty" style="display:none;">No jobs match your search. Try another filter.</div>
         </div>
       </section>
 
       <section class="section section-light">
-        <div class="container about-grid">
-          <div class="about-visual">
-            <div class="cert-card">
-              <div class="seal">✓</div>
-              <strong>Verified support</strong>
-              <span>Trusted recruiting and travel partners.</span>
-            </div>
+        <div class="container">
+          <div class="section-heading">
+            <span class="eyebrow">Featured destinations</span>
+            <h2>Premium packages designed for your next chapter.</h2>
           </div>
 
-          <div class="about-copy">
-            <span class="eyebrow">About us</span>
-            <h2>Kenya’s gateway to <span>global opportunities.</span></h2>
-            <p>
-              Pascal Travels &amp; Tours helps people secure meaningful jobs, travel visas, study pathways,
-              and carefully planned travel experiences. We combine transparent advice with real support from application through arrival.
-            </p>
-            <ul class="tick-list">
-              <li>Free initial application support</li>
-              <li>Professional document review</li>
-              <li>Verified employer coordination</li>
-              <li>Guidance from application to departure</li>
-            </ul>
+          <div class="swiper package-carousel" aria-label="Travel packages carousel">
+            <div class="swiper-wrapper">
+              <article class="swiper-slide destination-card destination-card-lake">
+                <div class="destination-card__content">
+                  <span class="badge badge-gold">Canada PR</span>
+                  <h3>Canada &amp; North America Pathways</h3>
+                  <p>Skilled worker routes, study-to-PR pathways, and relocation support designed for a smoother move.</p>
+                  <div class="card-meta"><span>6–12 months</span><span>From KES 420,000</span></div>
+                </div>
+              </article>
+
+              <article class="swiper-slide destination-card destination-card-dubai">
+                <div class="destination-card__content">
+                  <span class="badge badge-gold">Dubai &amp; Abu Dhabi</span>
+                  <h3>Luxury city break experience</h3>
+                  <p>Skyline tours, desert getaway, iconic architecture, and premium hospitality in the UAE.</p>
+                  <div class="card-meta"><span>5 Nights</span><span>From KES 91,000</span></div>
+                </div>
+              </article>
+
+              <article class="swiper-slide destination-card destination-card-safari">
+                <div class="destination-card__content">
+                  <span class="badge badge-gold">East Africa</span>
+                  <h3>Masai Mara &amp; Zanzibar escapes</h3>
+                  <p>Wildlife adventures, beach retreats, and curated local tours that combine thrill with comfort.</p>
+                  <div class="card-meta"><span>4–7 days</span><span>From KES 48,000</span></div>
+                </div>
+              </article>
+
+              <article class="swiper-slide destination-card destination-card-tech">
+                <div class="destination-card__content">
+                  <span class="badge badge-gold">Global Jobs</span>
+                  <h3>Software Engineer &amp; skilled roles</h3>
+                  <p>Work with employers across Canada, UK, UAE, and Europe through legally guided recruitment.</p>
+                  <div class="card-meta"><span>Remote + mobility</span><span>Free apply</span></div>
+                </div>
+              </article>
+            </div>
+            <div class="swiper-pagination"></div>
           </div>
         </div>
       </section>
 
-      <section class="section section-sky" id="visa">
+      <section class="section section-sky">
         <div class="container">
           <div class="section-heading text-white">
-            <span class="eyebrow">Simple process</span>
-            <h2>From application to arrival, <span>we guide you.</span></h2>
+            <span class="eyebrow">Our services</span>
+            <h2>Everything you need in one premium support hub.</h2>
           </div>
-
-          <div class="steps-grid">
-            <div class="step-card">
-              <span>1</span>
-              <h3>Submit your profile</h3>
-              <p>Share your CV, documents, and target location.</p>
-            </div>
-            <div class="step-card">
-              <span>2</span>
-              <h3>We assess</h3>
-              <p>Our team reviews qualifications and documents.</p>
-            </div>
-            <div class="step-card">
-              <span>3</span>
-              <h3>Passport support</h3>
-              <p>If required, we guide you to passport and visa prep.</p>
-            </div>
-            <div class="step-card">
-              <span>4</span>
-              <h3>Approval</h3>
-              <p>We verify eligibility and move to employer assessment.</p>
-            </div>
-            <div class="step-card">
-              <span>5</span>
-              <h3>Travel prep</h3>
-              <p>Enjoy final pre-departure guidance with confidence.</p>
-            </div>
-          </div>
-
-          <div class="visa-form-card">
-            <div class="form-panel visa-request-panel">
-              <h3>Start your visa request</h3>
-              <form id="visa-application-form">
-                <div class="form-grid">
-                  <label>
-                    Full name
-                    <input name="fullName" type="text" placeholder="Your full name" required />
-                  </label>
-                  <label>
-                    Email
-                    <input name="email" type="email" placeholder="you@example.com" required />
-                  </label>
-                  <label>
-                    Phone
-                    <input name="phone" type="tel" placeholder="+254 700 000 000" required />
-                  </label>
-                  <label>
-                    Nationality
-                    <input name="nationality" type="text" placeholder="Kenyan, Nigerian, Indian..." required />
-                  </label>
-                  <label>
-                    Passport number
-                    <input name="passportNumber" type="text" placeholder="E0000000" required />
-                  </label>
-                  <label>
-                    Destination country
-                    <input name="destinationCountry" type="text" placeholder="Canada, UAE, Germany..." required />
-                  </label>
-                  <label>
-                    Visa type
-                    <input name="visaType" type="text" placeholder="Work, Study, PR, Tourist..." required />
-                  </label>
-                  <label>
-                    Preferred date
-                    <input name="preferredDate" type="text" placeholder="May 2026" />
-                  </label>
-                  <label class="full">
-                    Message
-                    <textarea name="message" rows="4" placeholder="Tell us about your plan or profile"></textarea>
-                  </label>
-                </div>
-                <button class="btn btn-gold btn-block" type="submit">Submit visa request</button>
-                <div id="visa-form-error" class="form-error" style="display:none;"></div>
-                <div id="visa-form-success" class="form-success" style="display:none;">Visa request submitted. We will contact you soon.</div>
-              </form>
-            </div>
+          <div class="service-grid">
+            <article class="service-card">
+              <div class="icon-wrap">✈️</div>
+              <h3>Overseas Jobs</h3>
+              <p>Verified roles across construction, hospitality, healthcare, IT, and skilled trade sectors.</p>
+              <a href="/jobs" class="inline-link">Explore jobs</a>
+            </article>
+            <article class="service-card">
+              <div class="icon-wrap">🛂</div>
+              <h3>Work Visas</h3>
+              <p>Employer-backed support, document review, and application coordination for work permits.</p>
+              <a href="/visa-application" class="inline-link">Apply now</a>
+            </article>
+            <article class="service-card">
+              <div class="icon-wrap">🎓</div>
+              <h3>Study Abroad</h3>
+              <p>Study placement guidance, tuition planning, and strong academic routes to top destinations.</p>
+              <a href="/our-services" class="inline-link">View details</a>
+            </article>
+            <article class="service-card">
+              <div class="icon-wrap">🍁</div>
+              <h3>Canada PR &amp; Visas</h3>
+              <p>Profile evaluation, point system planning, and visa support for Canadian migration pathways.</p>
+              <a href="/travel-packages" class="inline-link">See packages</a>
+            </article>
+            <article class="service-card">
+              <div class="icon-wrap">🌍</div>
+              <h3>East Africa Tours</h3>
+              <p>Safari, beach, and cultural journeys curated for comfort, value, and memorable experiences.</p>
+              <a href="/travel-packages" class="inline-link">Book travel</a>
+            </article>
+            <article class="service-card">
+              <div class="icon-wrap">🤝</div>
+              <h3>Agent Partnership</h3>
+              <p>Manage candidate submissions, referrals, and dashboard insights with our agent portal.</p>
+              <a href="/agent-register" class="inline-link">Become an agent</a>
+            </article>
           </div>
         </div>
       </section>
 
-      <section class="section section-light" id="agents">
+      <section class="section section-light" id="destinations">
         <div class="container">
           <div class="section-heading">
-            <span class="eyebrow">Partner with us</span>
-            <h2>Grow with our agent community.</h2>
+            <span class="eyebrow">Travel gallery</span>
+            <h2>Fresh inspiration from our most loved packages.</h2>
           </div>
 
-          <div class="agent-layout">
-            <div class="agent-card">
-              <h2>Register as an agent</h2>
-              <form id="agent-register-form" class="form-panel">
-                <div class="form-grid">
-                  <label>
-                    Agency name
-                    <input name="agencyName" type="text" placeholder="Your agency or business name" required />
-                  </label>
-                  <label>
-                    Registration number
-                    <input name="registrationNumber" type="text" placeholder="Business or license number" required />
-                  </label>
-                  <label>
-                    Contact person
-                    <input name="contactPersonName" type="text" placeholder="Full name" required />
-                  </label>
-                  <label>
-                    Email
-                    <input name="contactPersonEmail" type="email" placeholder="name@example.com" required />
-                  </label>
-                  <label>
-                    Phone number
-                    <input name="phone" type="tel" placeholder="+254 700 000 000" required />
-                  </label>
-                  <label>
-                    Operating market
-                    <select name="countryOperation" required>
-                      <option value="Kenya">Kenya</option>
-                      <option value="UAE">UAE</option>
-                      <option value="UK">United Kingdom</option>
-                      <option value="Europe">Europe</option>
-                      <option value="Global">Global</option>
-                    </select>
-                  </label>
-                  <label class="full">
-                    Specializations
-                    <input name="specializations" type="text" placeholder="e.g. UAE jobs, Canada PR, study visas" />
-                  </label>
-                  <label>
-                    Monthly candidates
-                    <input name="monthlyCandidates" type="number" placeholder="e.g. 10" min="0" />
-                  </label>
-                  <label>
-                    Password
-                    <input name="password" type="password" placeholder="Create a secure password" required />
-                  </label>
-                </div>
-
-                <button class="btn btn-gold btn-block" type="submit">Register as Agent</button>
-                <div id="agent-form-error" class="form-error" style="display:none;"></div>
-                <div id="agent-register-success" class="form-success" style="display:none;">
-                  Thanks for registering. Your agent account is under review.
-                </div>
-              </form>
-            </div>
-
-            <div class="agent-card">
-              <h2>Quick application</h2>
-              <form id="quick-apply-form" class="form-panel">
-                <div class="form-grid">
-                  <label>
-                    Full name
-                    <input name="name" type="text" placeholder="Your full name" required />
-                  </label>
-                  <label>
-                    Email
-                    <input name="email" type="email" placeholder="you@example.com" required />
-                  </label>
-                  <label>
-                    Country interest
-                    <select name="countryInterest" required>
-                      <option value="Canada">Canada</option>
-                      <option value="UAE">UAE</option>
-                      <option value="United Kingdom">United Kingdom</option>
-                      <option value="Germany">Germany</option>
-                      <option value="Qatar">Qatar</option>
-                      <option value="Estonia">Estonia</option>
-                    </select>
-                  </label>
-                  <label class="full">
-                    Message
-                    <textarea name="message" placeholder="Tell us about your background and goals" required></textarea>
-                  </label>
-                </div>
-
-                <button class="btn btn-gold btn-block" type="submit">Send Application</button>
-                <div id="quick-apply-feedback" class="form-feedback"></div>
-              </form>
-            </div>
-
-            <div class="agent-card agent-auth-card">
-              <h2>Agent portal</h2>
-              <div id="agent-login-box">
-                <form id="agent-login-form" class="form-panel">
-                  <label>
-                    Email
-                    <input name="email" type="email" placeholder="agent@example.com" required />
-                  </label>
-                  <label>
-                    Password
-                    <input name="password" type="password" placeholder="Enter your password" required />
-                  </label>
-                  <button class="btn btn-gold btn-block" type="submit">Agent Login</button>
-                  <div id="agent-login-error" class="form-error" style="display:none;"></div>
-                </form>
-                <div class="form-help">
-                  Already registered? Login to manage candidate submissions, track commissions, and view your profile.
-                </div>
-              </div>
-
-              <div id="agent-dashboard-content" style="display:none;">
-                <div class="agent-dashboard-header">
-                  <div>
-                    <h3 id="agent-agency-name">Agent Dashboard</h3>
-                    <span id="agent-status-badge" class="agent-status-badge pending">Pending</span>
-                  </div>
-                  <button id="agent-logout" class="btn btn-outline">Logout</button>
-                </div>
-
-                <div class="agent-stats-grid">
-                  <div class="stat-card">
-                    <span>Total candidates</span>
-                    <strong id="stat-total">0</strong>
-                  </div>
-                  <div class="stat-card">
-                    <span>Submitted</span>
-                    <strong id="stat-submitted">0</strong>
-                  </div>
-                  <div class="stat-card">
-                    <span>Accepted</span>
-                    <strong id="stat-accepted">0</strong>
-                  </div>
-                  <div class="stat-card">
-                    <span>Commissions</span>
-                    <strong id="stat-commission">USD 0</strong>
-                  </div>
-                </div>
-
-                <div class="agent-dashboard-grid">
-                  <div class="agent-dashboard-panel">
-                    <h4>Submit a new candidate</h4>
-                    <form id="candidate-form" class="form-panel">
-                      <label>
-                        Candidate name
-                        <input name="candidateName" type="text" placeholder="Full name" required />
-                      </label>
-                      <label>
-                        Candidate email
-                        <input name="candidateEmail" type="email" placeholder="name@example.com" required />
-                      </label>
-                      <label>
-                        Candidate phone
-                        <input name="candidatePhone" type="tel" placeholder="+254 700 000 000" required />
-                      </label>
-                      <label>
-                        Country interest
-                        <input name="countryInterest" type="text" placeholder="Canada, UAE, UK..." required />
-                      </label>
-                      <label>
-                        Visa type
-                        <input name="visaType" type="text" placeholder="Work visa, Study, PR..." required />
-                      </label>
-                      <label class="full">
-                        Notes
-                        <textarea name="notes" placeholder="Candidate experience, skills and remarks"></textarea>
-                      </label>
-                      <button class="btn btn-gold btn-block" type="submit">Submit candidate</button>
-                      <div id="candidate-form-error" class="form-error" style="display:none;"></div>
-                      <div id="candidate-success" class="form-success" style="display:none;">Candidate submitted successfully.</div>
-                    </form>
-                  </div>
-
-                  <div class="agent-dashboard-panel">
-                    <h4>Recent submissions</h4>
-                    <div id="agent-candidates-list" class="agent-list"></div>
-                    <div id="agent-candidates-empty" class="empty-state">No candidates submitted yet.</div>
-                  </div>
-
-                  <div class="agent-dashboard-panel">
-                    <h4>Commission history</h4>
-                    <div id="agent-commissions-list" class="agent-list"></div>
-                    <div id="agent-commissions-empty" class="empty-state">No commissions yet.</div>
-                  </div>
-                </div>
-              </div>
-            </div>
+          <div class="destination-grid">
+            <article class="destination-tile">
+              <img src="https://images.unsplash.com/photo-1546483875-ad9014c88eba?auto=format&fit=crop&w=900&q=80" alt="Masai Mara safari landscape" loading="lazy" />
+              <div><strong>Masai Mara</strong><span>Safari with lions and golden savannah views</span></div>
+            </article>
+            <article class="destination-tile">
+              <img src="https://images.unsplash.com/photo-1573843981267-be1999ff37cd?auto=format&fit=crop&w=900&q=80" alt="Zanzibar beach destination" loading="lazy" />
+              <div><strong>Zanzibar</strong><span>White-sand beaches and turquoise waters</span></div>
+            </article>
+            <article class="destination-tile">
+              <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80" alt="Dubai skyline" loading="lazy" />
+              <div><strong>Dubai</strong><span>Burj Khalifa views, shopping, and luxury city breaks</span></div>
+            </article>
+            <article class="destination-tile">
+              <img src="https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=900&q=80" alt="Canadian skyline" loading="lazy" />
+              <div><strong>Canada</strong><span>Modern skyline, PR route, and career growth</span></div>
+            </article>
           </div>
         </div>
       </section>
@@ -525,213 +197,119 @@
       <section class="section section-light">
         <div class="container">
           <div class="section-heading">
-            <span class="eyebrow">Value proposition</span>
-            <h2>Why clients choose <span>Pascal Travels &amp; Tours.</span></h2>
+            <span class="eyebrow">Job packages</span>
+            <h2>Apply free for work abroad in high-demand roles.</h2>
           </div>
-
-          <div class="services-grid">
-            <article class="service-card">
-              <div class="service-illustration">✅</div>
-              <h3>Transparent process</h3>
-              <p>Clear guidance from first enquiry through document review and travel preparation.</p>
+          <div class="jobs-preview-grid">
+            <article class="job-preview-card">
+              <span class="job-tag">Canada</span>
+              <h3>Software Engineer</h3>
+              <p>Tech roles in Toronto, Vancouver, and Calgary.</p>
+              <div class="price-row"><span class="old-price">KES 300,000</span><span class="new-price">KES 250,000</span></div>
+              <a class="btn btn-gold btn-sm" href="/jobs">Quick Apply</a>
             </article>
-
-            <article class="service-card">
-              <div class="service-illustration">💼</div>
-              <h3>Verified hiring</h3>
-              <p>Targeted opportunities with trusted employers and global recruitment partners.</p>
+            <article class="job-preview-card">
+              <span class="job-tag">United Kingdom</span>
+              <h3>Registered Nurse</h3>
+              <p>NHS and private sector healthcare support.</p>
+              <div class="price-row"><span class="old-price">KES 280,000</span><span class="new-price">KES 235,000</span></div>
+              <a class="btn btn-gold btn-sm" href="/jobs">Quick Apply</a>
             </article>
-
-            <article class="service-card">
-              <div class="service-illustration">🌍</div>
-              <h3>Client-first support</h3>
-              <p>We keep communication direct, responsive, and focused on your goals.</p>
+            <article class="job-preview-card">
+              <span class="job-tag">UAE</span>
+              <h3>Teacher</h3>
+              <p>Education roles in international schools.</p>
+              <div class="price-row"><span class="old-price">KES 240,000</span><span class="new-price">KES 180,000</span></div>
+              <a class="btn btn-gold btn-sm" href="/jobs">Quick Apply</a>
             </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section section-blue" id="packages">
-        <div class="container">
-          <div class="section-heading">
-            <span class="eyebrow">Combined packages</span>
-            <h2>Jobs, visas, and travel plans in one premium platform.</h2>
-          </div>
-
-          <div class="combined-packages-grid">
-            <article class="combined-package">
-              <span class="package-label">Canada Job</span>
-              <h3>Skilled Work Program</h3>
-              <p>Work permit guidance, employer matching, and PR support for professionals seeking long-term opportunities in Canada.</p>
-              <ul>
-                <li>Permanent Residency guidance</li>
-                <li>Employer support</li>
-                <li>Career relocation prep</li>
-              </ul>
-            </article>
-
-            <article class="combined-package">
-              <span class="package-label">UAE / Qatar</span>
-              <h3>Dubai &amp; Doha Employment</h3>
-              <p>Fast-track work visa packages for hospitality, logistics, healthcare, and skilled roles in the Gulf region.</p>
-              <ul>
-                <li>Work contract support</li>
-                <li>Visa processing</li>
-                <li>Pre-departure orientation</li>
-              </ul>
-            </article>
-
-            <article class="combined-package">
-              <span class="package-label">Europe</span>
-              <h3>Study &amp; Work Visas</h3>
-              <p>Packages for Germany, Czech Republic, Latvia, Poland, Portugal, and Estonia with study and employment pathways.</p>
-              <ul>
-                <li>University admissions</li>
-                <li>Visa preparation</li>
-                <li>Travel and settlement help</li>
-              </ul>
-            </article>
-
-            <article class="combined-package">
-              <span class="package-label">Tours</span>
-              <h3>East Africa Safaris</h3>
-              <p>Relaxing and immersive travel experiences across Kenya, Tanzania, Uganda, Rwanda, and Zanzibar.</p>
-              <ul>
-                <li>Masai Mara &amp; Serengeti</li>
-                <li>Gorilla trekking</li>
-                <li>Beach escapes and tours</li>
-              </ul>
-            </article>
-
-            <article class="combined-package">
-              <span class="package-label">PR Pathways</span>
-              <h3>Canada PR &amp; Immigration</h3>
-              <p>Structured routes for Express Entry, Provincial Nominee Programs, and family sponsorship support.</p>
-              <ul>
-                <li>Profile assessment</li>
-                <li>Document review</li>
-                <li>Application strategy</li>
-              </ul>
-            </article>
-
-            <article class="combined-package">
-              <span class="package-label">Travel Visa</span>
-              <h3>Tourist &amp; Business Visas</h3>
-              <p>Access to key destinations including UAE, UK, USA, Saudi Arabia, Georgia, Bahrain, and more.</p>
-              <ul>
-                <li>Visa planning</li>
-                <li>Document checklists</li>
-                <li>Fast processing support</li>
-              </ul>
+            <article class="job-preview-card">
+              <span class="job-tag">Australia</span>
+              <h3>Construction Worker</h3>
+              <p>Structured trade roles and employer support.</p>
+              <div class="price-row"><span class="old-price">KES 320,000</span><span class="new-price">KES 260,000</span></div>
+              <a class="btn btn-gold btn-sm" href="/jobs">Quick Apply</a>
             </article>
           </div>
         </div>
       </section>
 
-      <section class="section section-dark" id="ceo">
-        <div class="container ceo-showcase">
-          <div class="ceo-photo-wrap">
-            <img src="assets/ceo-head.jpeg" alt="Pascal Travels & Tours CEO portrait" />
+      <section class="section section-cta">
+        <div class="container cta-banner">
+          <div>
+            <span class="eyebrow eyebrow-gold">Referral reward</span>
+            <h2>Share with friends and earn rewards.</h2>
           </div>
-
-          <div class="ceo-copy">
-            <span class="eyebrow">Meet our CEO</span>
-            <h2>Leadership built on trust, service, and global opportunity.</h2>
-            <p>
-              Our CEO brings vision, integrity, and practical experience to every journey we support — from first enquiry to destination arrival.
-              With a strong focus on transparent guidance and dependable service, the leadership team ensures each client receives the right path for work, study, travel, and immigration.
-            </p>
-            <div class="ceo-points">
-              <span>✔ Client-first approach</span>
-              <span>✔ Verified international partners</span>
-              <span>✔ End-to-end support</span>
+          <div class="referral-box">
+            <span class="referral-label">Referral link</span>
+            <div class="copy-row">
+              <input id="referral-link" type="text" value="https://www.pascaltravels.com/?ref=PASCAL-2026" readonly />
+              <button class="btn btn-gold" type="button" id="copy-referral">Copy link</button>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-light">
+        <div class="container founder-wrap">
+          <div class="ceo-card">
+            <img src="/public/assets/ceo.jpg" alt="Pascal Travels & Tours CEO" loading="lazy" />
+          </div>
+          <div class="founder-copy">
+            <span class="eyebrow">Leadership</span>
+            <h2>Trusted guidance from the people who build your journey.</h2>
+            <p>We combine premium travel planning with practical recruitment support, ensuring applicants and travelers receive transparent advice at every stage of the process.</p>
+            <a class="btn btn-gold" href="/agent-register">Become an Agent</a>
           </div>
         </div>
       </section>
     </main>
 
-    <div id="apply-modal" class="modal" style="display:none;">
-      <div class="modal-card">
-        <button class="modal-close" data-close-apply aria-label="Close application window">×</button>
-        <h3 id="apply-job-title">Apply for this job</h3>
-        <form id="apply-form" class="form-panel">
-          <div class="form-grid">
-            <label>
-              Full name
-              <input name="name" type="text" placeholder="Your full name" required />
-            </label>
-            <label>
-              Email
-              <input name="email" type="email" placeholder="you@example.com" required />
-            </label>
-            <label>
-              Phone
-              <input name="phone" type="tel" placeholder="+254 700 000 000" />
-            </label>
-            <label class="full">
-              Message
-              <textarea name="message" rows="4" placeholder="Tell us why you are a good fit" required></textarea>
-            </label>
-          </div>
-          <button class="btn btn-gold btn-block" type="submit">Submit application</button>
-          <div id="apply-error" class="form-error" style="display:none;"></div>
-        </form>
-        <div id="apply-success" class="form-success" style="display:none;">Application received. Our team will reach out shortly.</div>
-      </div>
-    </div>
-
-    <footer class="section-dark" id="contact">
+    <footer class="footer section-dark">
       <div class="container footer-grid">
         <div>
-          <div class="brand footer-brand" aria-label="Pascal Travels & Tours logo">
-            <img class="brand-logo" src="../pascal logo.jpeg" alt="Pascal Travels & Tours logo" />
-            <span class="brand-text">Pascal <span>Travels &amp; Tours</span></span>
-          </div>
-          <p class="footer-copy">
-            Travel support, visa guidance, job placement, and premium services for clients seeking global opportunities.
-          </p>
+          <img class="brand-logo footer-logo" src="/public/assets/pascal-logo.jpeg" alt="Pascal logo" />
+          <h3 class="footer-brand">Pascal Travels &amp; Tours</h3>
+          <p class="footer-copy">Premium agents for overseas jobs, visas, travel packages, and cross-border relocation support.</p>
         </div>
-
         <div>
-          <h4>Quick links</h4>
+          <h4>Explore</h4>
           <ul class="footer-links">
-            <li><a href="#">Home</a></li>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#jobs">Jobs</a></li>
-            <li><a href="#agents">Agents</a></li>
+            <li><a href="/travel-packages">Travel Packages</a></li>
+            <li><a href="/jobs">Jobs Packages</a></li>
+            <li><a href="/track-application">Track Application</a></li>
+            <li><a href="/agent-register">Agent Register</a></li>
           </ul>
         </div>
-
         <div>
           <h4>Contact</h4>
           <ul class="footer-links">
-            <li><a href="tel:+971568242388">+971 568 242 388</a></li>
             <li><a href="mailto:Pascaltravelsdoc@gmail.com">Pascaltravelsdoc@gmail.com</a></li>
-            <li>Dubai, UAE</li>
+            <li><a href="/contact">Request a callback</a></li>
+            <li><a href="/our-services">Our Services</a></li>
           </ul>
         </div>
       </div>
-
       <div class="container footer-bottom">
         <span>© 2026 Pascal Travels &amp; Tours</span>
-        <span>Developed by Shan</span>
+        <span>Developed for premium global careers and travel.</span>
       </div>
     </footer>
 
-    <a
-      class="whatsapp-float"
-      href="https://wa.me/971568242388?text=Hello%20Pascal%20Travels%20and%20Tours%2C%20I%20want%20to%20know%20more%20about%20your%20jobs%20and%20visa%20services."
-      target="_blank"
-      rel="noopener"
-      aria-label="Chat on WhatsApp"
-    >
-      💬
-    </a>
-
-    <script src="data/packages.js"></script>
-    <script src="data/jobs.js"></script>
-    <script src="data/requirements.js"></script>
-    <script src="app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="/site.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        if (window.Swiper) {
+          new Swiper('.package-carousel', {
+            slidesPerView: 1,
+            spaceBetween: 20,
+            loop: true,
+            autoplay: { delay: 3500 },
+            pagination: { el: '.swiper-pagination', clickable: true },
+            breakpoints: { 768: { slidesPerView: 2 }, 1100: { slidesPerView: 3 } }
+          });
+        }
+      });
+    </script>
   </body>
 </html>

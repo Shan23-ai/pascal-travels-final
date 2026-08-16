@@ -1,119 +1,91 @@
-<!DOCTYPE html>
+<\!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Agent Register | Pascal Travels & Tours</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css" />
-</head>
-<body class="travel-page">
-  <header class="site-header">
-    <div class="container nav-inner">
-      <a href="/" class="brand">
-        <img class="brand-logo" src="/pascal logo.jpeg" alt="" />
-        <span class="brand-text">Pascal <span>Travels &amp; Tours</span></span>
-      </a>
-      <nav id="nav-links" class="site-nav">
-        <a href="/">Home</a>
-        <a href="/jobs">Jobs</a>
-        <a href="/visa-application">Visa Application</a>
-        <a class="active" href="/agent-register">Agent Register</a>
-        <a href="/agent-login">Agent Login</a>
-      </nav>
-      <div class="nav-actions">
-        <a class="btn btn-outline" href="/jobs">Explore Jobs</a>
-        <a class="btn btn-gold" href="mailto:Pascaltravelsdoc@gmail.com?subject=Consultation">Contact Us</a>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agent Register | Pascal Travels & Tours</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600;700;800&family=Orbitron:wght@500;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body class="inner-page">
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="/" class="brand"><img class="brand-logo" src="/public/assets/pascal-logo.jpeg" alt="Pascal logo" /><span class="brand-text">Pascal <span>Travels &amp; Tours</span></span></a>
+        <nav id="nav-links" class="site-nav">
+          <a href="/">Home</a>
+          <a href="/travel-packages">Travel Packages</a>
+          <a href="/jobs">Jobs Packages</a>
+          <a href="/track-application">Track Application</a>
+          <a href="/visa-application">Visa Application</a>
+          <div class="nav-dropdown"><button class="nav-dropdown-toggle" type="button">Agent</button><div class="nav-dropdown-menu"><a class="active" href="/agent-register">Register</a><a href="/agent-login">Login</a></div></div>
+          <a href="/contact">Contact</a>
+          <a href="/our-services">Our Services</a>
+        </nav>
+        <div class="nav-actions"><a class="btn btn-outline" href="/jobs">Explore Jobs</a><a class="btn btn-gold" href="mailto:Pascaltravelsdoc@gmail.com?subject=Consultation">Contact Us</a></div>
+        <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Toggle menu"><span></span><span></span><span></span></button>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <main>
-    <section class="page-hero agent-hero">
-      <div class="container glass-panel form-layout">
-        <div>
-          <span class="eyebrow">Agent Network</span>
-          <h1>Join the Pascal Agent System</h1>
-          <p class="hero-copy">Register as a recruitment or travel partner.</p>
+    <main>
+      <section class="page-banner page-banner-agent">
+        <div class="container page-banner-inner">
+          <span class="eyebrow">Agent network</span>
+          <h1>Register as a Pascal agent partner.</h1>
+          <p>Build referrals, submit candidates, and grow your recruitment pipeline with our platform.</p>
         </div>
-        <div class="application-form-card">
-          <form id="agent-register-form" class="form-stack">
-            <div class="form-group">
-              <label for="agencyName">Agency Name</label>
-              <input id="agencyName" name="agencyName" required />
+      </section>
+
+      <section class="section section-light">
+        <div class="container form-shell">
+          <form id="agent-register-form" class="glass-form">
+            <div class="field-grid two-col">
+              <div class="field-group"><label for="agencyName">Agency name</label><input id="agencyName" name="agencyName" type="text" required /></div>
+              <div class="field-group"><label for="registrationNumber">Registration number</label><input id="registrationNumber" name="registrationNumber" type="text" required /></div>
+              <div class="field-group"><label for="contactPersonName">Contact person</label><input id="contactPersonName" name="contactPersonName" type="text" required /></div>
+              <div class="field-group"><label for="contactPersonEmail">Email</label><input id="contactPersonEmail" name="contactPersonEmail" type="email" required /></div>
+              <div class="field-group"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" required /></div>
+              <div class="field-group"><label for="countryOperation">Country</label><input id="countryOperation" name="countryOperation" type="text" required /></div>
+              <div class="field-group"><label for="specializations">Specialization</label><select id="specializations" name="specializations" multiple><option>Jobs Abroad</option><option>Tourism</option><option>Education</option><option>Visa Support</option><option>Recruitment</option></select></div>
+              <div class="field-group"><label for="monthlyCandidates">Approx. candidates / month</label><input id="monthlyCandidates" name="monthlyCandidates" type="number" /></div>
+              <div class="field-group"><label for="agentPassword">Password</label><input id="agentPassword" name="password" type="password" required /></div>
             </div>
-            <div class="form-group grid-2">
-              <div>
-                <label for="registrationNumber">Registration Number</label>
-                <input id="registrationNumber" name="registrationNumber" required />
-              </div>
-              <div>
-                <label for="contactPersonName">Contact Person</label>
-                <input id="contactPersonName" name="contactPersonName" required />
-              </div>
-            </div>
-            <div class="form-group grid-2">
-              <div>
-                <label for="contactPersonEmail">Email</label>
-                <input type="email" id="contactPersonEmail" name="contactPersonEmail" required />
-              </div>
-              <div>
-                <label for="phone">Phone</label>
-                <input id="phone" name="phone" required />
-              </div>
-            </div>
-            <div class="form-group grid-2">
-              <div>
-                <label for="countryOperation">Country</label>
-                <input id="countryOperation" name="countryOperation" required />
-              </div>
-              <div>
-                <label for="monthlyCandidates">Approx. candidates/month</label>
-                <input type="number" id="monthlyCandidates" name="monthlyCandidates" />
-              </div>
-            </div>
-            <div class="form-group">
-              <label for="specializations">Specialization</label>
-              <select id="specializations" name="specializations" multiple>
-                <option>Jobs Abroad</option>
-                <option>Tourism</option>
-                <option>Education</option>
-                <option>Visa Support</option>
-                <option>Recruitment</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="agentPassword">Password</label>
-              <input type="password" id="agentPassword" name="password" required />
-            </div>
-            <button class="btn btn-gold btn-block" type="submit">Register Agent</button>
-            <div id="agentRegistrationStatus" class="form-status"></div>
+            <button type="submit" class="btn btn-gold btn-block">Register Agent</button>
+            <div id="register-status" class="form-status" aria-live="polite"></div>
           </form>
         </div>
-      </div>
-    </section>
-  </main>
+      </section>
+    </main>
 
-  <footer class="footer">
-    <div class="container footer-grid">
-      <div>
-        <h3>Pascal Travels &amp; Tours</h3>
-        <p>Global job, travel, visa and recruitment support.</p>
-      </div>
-      <div>
-        <h4>Explore</h4>
-        <a href="/jobs">Jobs</a>
-        <a href="/visa-application">Visa Application</a>
-        <a href="/agent-register">Agent Register</a>
-      </div>
-      <div>
-        <h4>Contact</h4>
-        <p>Pascaltravelsdoc@gmail.com</p>
-      </div>
-    </div>
-    <div class="container footer-bottom">© 2026 Pascal Travels & Tours · Developed by Shan</div>
-  </footer>
-</body>
+    <footer class="footer section-dark"><div class="container footer-grid"><div><img class="brand-logo footer-logo" src="/public/assets/pascal-logo.jpeg" alt="Pascal logo" /><h3 class="footer-brand">Pascal Travels &amp; Tours</h3><p class="footer-copy">Grow with a trusted recruitment and travel network.</p></div><div><h4>Explore</h4><ul class="footer-links"><li><a href="/agent-login">Login</a></li><li><a href="/jobs">Jobs</a></li><li><a href="/contact">Contact</a></li></ul></div><div><h4>Contact</h4><ul class="footer-links"><li><a href="mailto:Pascaltravelsdoc@gmail.com">Email</a></li><li><a href="/our-services">Services</a></li><li><a href="/track-application">Track</a></li></ul></div></div><div class="container footer-bottom"><span>© 2026 Pascal Travels &amp; Tours</span><span>Partner for premium referral growth.</span></div></footer>
+
+    <script src="/site.js"></script>
+    <script>
+      document.getElementById('agent-register-form').addEventListener('submit', async function (event) {
+        event.preventDefault();
+        const form = event.currentTarget;
+        const payload = Object.fromEntries(new FormData(form).entries());
+        payload.specializations = Array.from(form.querySelector('#specializations').selectedOptions).map((o) => o.value);
+        const statusEl = document.getElementById('register-status');
+        statusEl.textContent = 'Registering agent...';
+        statusEl.className = 'form-status is-loading';
+        try {
+          const res = await fetch('/api/agents/register', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+          if (\!res.ok) throw new Error(data.error || 'Registration failed');
+          statusEl.textContent = data.message || 'Agent registered successfully.';
+          statusEl.className = 'form-status is-success';
+          form.reset();
+        } catch (error) {
+          statusEl.textContent = error.message || 'Unable to register agent.';
+          statusEl.className = 'form-status is-error';
+        }
+      });
+    </script>
+  </body>
 </html>
